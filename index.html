@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding & Robotics Enrollment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #f3f2ef;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0077b5 0%, #005582 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-logo {
+            height: 60px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            background: white;
+            padding: 8px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .step.active .step-circle {
+            background: #0077b5;
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background: #057642;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 11px;
+            text-align: center;
+            color: #666;
+        }
+
+        .step.active .step-label {
+            color: #0077b5;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .form-section {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #0077b5;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0077b5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .required {
+            color: #d32f2f;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0077b5;
+            box-shadow: 0 0 0 2px rgba(0, 119, 181, 0.1);
+        }
+
+        input:invalid:not(:placeholder-shown) {
+            border-color: #d32f2f;
+        }
+
+        input:valid:not(:placeholder-shown) {
+            border-color: #057642;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #0077b5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #005582;
+        }
+
+        .btn-secondary {
+            background: #f3f2ef;
+            color: #0077b5;
+            border: 1px solid #0077b5;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e7e3;
+        }
+
+        .btn-success {
+            background: #057642;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #045a32;
+        }
+
+        .add-student-btn {
+            width: 100%;
+            background: #f3f2ef;
+            color: #0077b5;
+            border: 2px dashed #0077b5;
+            margin-top: 15px;
+        }
+
+        .add-student-btn:hover {
+            background: #e8e7e3;
+        }
+
+        .student-card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .student-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .student-number {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0077b5;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #d32f2f;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px 10px;
+            flex: none;
+        }
+
+        .remove-btn:hover {
+            text-decoration: underline;
+        }
+
+        .time-slot {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover {
+            border-color: #0077b5;
+            background: #f8fbfd;
+        }
+
+        .time-slot input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .time-slot.selected {
+            border-color: #0077b5;
+            background: #e7f3f8;
+        }
+
+        .slot-info {
+            flex: 1;
+        }
+
+        .slot-day {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .slot-time {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .slot-badge {
+            background: #057642;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .summary-section {
+            margin-bottom: 20px;
+        }
+
+        .summary-title {
+            font-size: 18px;
+            color: #0077b5;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .summary-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: #666;
+            min-width: 120px;
+        }
+
+        .summary-value {
+            color: #333;
+            flex: 1;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #057642;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 40px;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .step-label {
+                font-size: 10px;
+            }
+
+            .step-circle {
+                width: 25px;
+                height: 25px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="./Sc4k_good.png" alt="SC4K Logo" style="height: 60px; margin-bottom: 10px; border-radius: 50%; background: white; padding: 8px;">
+        <h1>Scratch Coding for Kids</h1>
+        <p>Enroll in our FREE demo classes today!</p>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-steps">
+            <div class="step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Parent Info</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Students</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Demo Class</div>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Summary</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <form id="enrollmentForm">
+            <!-- Step 1: Parent Details -->
+            <div class="form-section active" data-section="1">
+                <h2 class="section-title">Parent / Guardian Information</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name <span class="required">*</span></label>
+                        <input type="text" id="parentFirstName" name="parentFirstName" 
+                               pattern="[A-Za-z\s]+" title="Name should only contain letters" 
+                               required placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name <span class="required">*</span></label>
+                        <input type="text" id="parentLastName" name="parentLastName" 
+                               pattern="[A-Za-z\s]+" title="Name should only contain letters" 
+                               required placeholder="Doe">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" id="parentEmail" name="parentEmail" 
+                           required placeholder="john.doe@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="parentPhone" name="parentPhone" 
+                           pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" 
+                           title="Format: 123-456-7890" 
+                           required placeholder="123-456-7890">
+                </div>
+
+                <div class="form-group">
+                    <label>Street Address <span class="required">*</span></label>
+                    <input type="text" id="parentAddress" name="parentAddress" 
+                           required placeholder="123 Main Street">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Province <span class="required">*</span></label>
+                        <select id="parentProvince" name="parentProvince" required>
+                            <option value="">Select Province</option>
+                            <option value="ON">Ontario</option>
+                            <option value="QC">Quebec</option>
+                            <option value="BC">British Columbia</option>
+                            <option value="AB">Alberta</option>
+                            <option value="MB">Manitoba</option>
+                            <option value="SK">Saskatchewan</option>
+                            <option value="NS">Nova Scotia</option>
+                            <option value="NB">New Brunswick</option>
+                            <option value="NL">Newfoundland and Labrador</option>
+                            <option value="PE">Prince Edward Island</option>
+                            <option value="NT">Northwest Territories</option>
+                            <option value="YT">Yukon</option>
+                            <option value="NU">Nunavut</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>City <span class="required">*</span></label>
+                        <input type="text" id="parentCity" name="parentCity" 
+                               pattern="[A-Za-z\s]+" title="City should only contain letters" 
+                               required placeholder="Toronto">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Postal Code <span class="required">*</span></label>
+                    <input type="text" id="parentPostal" name="parentPostal" 
+                           pattern="[A-Za-z][0-9][A-Za-z]\s?[0-9][A-Za-z][0-9]" 
+                           title="Format: A1A 1A1" 
+                           required placeholder="A1A 1A1">
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Student Details -->
+            <div class="form-section" data-section="2">
+                <h2 class="section-title">Student Information</h2>
+                
+                <div id="studentsContainer"></div>
+
+                <button type="button" class="add-student-btn" onclick="addStudent()">
+                    + Add Student
+                </button>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-secondary" onclick="prevStep()">Back</button>
+                    <button type="button" class="btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Demo Class Selection -->
+            <div class="form-section" data-section="3">
+                <h2 class="section-title">Select Demo Class Time</h2>
+                
+                <div id="timeSlotsContainer">
+                    <label class="time-slot">
+                        <input type="radio" name="demoSlot" value="Saturday 10:00 AM - 11:00 AM" required>
+                        <div class="slot-info">
+                            <div class="slot-day">Saturday Morning</div>
+                            <div class="slot-time">10:00 AM - 11:00 AM</div>
+                        </div>
+                        <span class="slot-badge">Available</span>
+                    </label>
+
+                    <label class="time-slot">
+                        <input type="radio" name="demoSlot" value="Saturday 2:00 PM - 3:00 PM" required>
+                        <div class="slot-info">
+                            <div class="slot-day">Saturday Afternoon</div>
+                            <div class="slot-time">2:00 PM - 3:00 PM</div>
+                        </div>
+                        <span class="slot-badge">Available</span>
+                    </label>
+
+                    <label class="time-slot">
+                        <input type="radio" name="demoSlot" value="Sunday 10:00 AM - 11:00 AM" required>
+                        <div class="slot-info">
+                            <div class="slot-day">Sunday Morning</div>
+                            <div class="slot-time">10:00 AM - 11:00 AM</div>
+                        </div>
+                        <span class="slot-badge">Available</span>
+                    </label>
+
+                    <label class="time-slot">
+                        <input type="radio" name="demoSlot" value="Sunday 2:00 PM - 3:00 PM" required>
+                        <div class="slot-info">
+                            <div class="slot-day">Sunday Afternoon</div>
+                            <div class="slot-time">2:00 PM - 3:00 PM</div>
+                        </div>
+                        <span class="slot-badge">Available</span>
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-secondary" onclick="prevStep()">Back</button>
+                    <button type="button" class="btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Summary -->
+            <div class="form-section" data-section="4">
+                <h2 class="section-title">Enrollment Summary</h2>
+                
+                <div class="summary-section">
+                    <h3 class="summary-title">Parent Information</h3>
+                    <div class="summary-card" id="parentSummary"></div>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-title">Students Enrolled</h3>
+                    <div id="studentsSummary"></div>
+                </div>
+
+                <div class="summary-section">
+                    <h3 class="summary-title">Demo Class</h3>
+                    <div class="summary-card" id="demoSummary"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-secondary" onclick="prevStep()">Back</button>
+                    <button type="submit" class="btn-success">Submit Enrollment</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let studentCount = 0;
+        let formData = {};
+
+        // Initialize with one student
+        window.onload = function() {
+            addStudent();
+        };
+
+        function updateProgressBar() {
+            document.querySelectorAll('.step').forEach((step, index) => {
+                const stepNum = index + 1;
+                step.classList.remove('active', 'completed');
+                
+                if (stepNum === currentStep) {
+                    step.classList.add('active');
+                } else if (stepNum < currentStep) {
+                    step.classList.add('completed');
+                }
+            });
+        }
+
+        function showSection(stepNum) {
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${stepNum}"]`).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function validateCurrentStep() {
+            const section = document.querySelector(`[data-section="${currentStep}"]`);
+            const inputs = section.querySelectorAll('input[required], select[required], textarea[required]');
+            
+            for (let input of inputs) {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    return false;
+                }
+            }
+            
+            if (currentStep === 2 && studentCount === 0) {
+                alert('Please add at least one student');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function nextStep() {
+            if (!validateCurrentStep()) return;
+            
+            if (currentStep < 4) {
+                currentStep++;
+                showSection(currentStep);
+                updateProgressBar();
+                
+                if (currentStep === 4) {
+                    generateSummary();
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showSection(currentStep);
+                updateProgressBar();
+            }
+        }
+
+        function addStudent() {
+            studentCount++;
+            const studentCard = document.createElement('div');
+            studentCard.className = 'student-card';
+            studentCard.innerHTML = `
+                <div class="student-card-header">
+                    <span class="student-number">Student ${studentCount}</span>
+                    ${studentCount > 1 ? `<button type="button" class="remove-btn" onclick="removeStudent(this)">Remove</button>` : ''}
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name <span class="required">*</span></label>
+                        <input type="text" name="studentFirstName[]" 
+                               pattern="[A-Za-z\s]+" title="Name should only contain letters" 
+                               required placeholder="Student's first name">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name <span class="required">*</span></label>
+                        <input type="text" name="studentLastName[]" 
+                               pattern="[A-Za-z\s]+" title="Name should only contain letters" 
+                               required placeholder="Student's last name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age <span class="required">*</span></label>
+                        <input type="number" name="studentAge[]" min="5" max="18" 
+                               required placeholder="8">
+                    </div>
+                    <div class="form-group">
+                        <label>Grade <span class="required">*</span></label>
+                        <select name="studentGrade[]" required>
+                            <option value="">Select Grade</option>
+                            <option value="Kindergarten">Kindergarten</option>
+                            <option value="Grade 1">Grade 1</option>
+                            <option value="Grade 2">Grade 2</option>
+                            <option value="Grade 3">Grade 3</option>
+                            <option value="Grade 4">Grade 4</option>
+                            <option value="Grade 5">Grade 5</option>
+                            <option value="Grade 6">Grade 6</option>
+                            <option value="Grade 7">Grade 7</option>
+                            <option value="Grade 8">Grade 8</option>
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 10">Grade 10</option>
+                            <option value="Grade 11">Grade 11</option>
+                            <option value="Grade 12">Grade 12</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Course Interest <span class="required">*</span></label>
+                    <select name="studentCourse[]" required>
+                        <option value="">Select Course</option>
+                        <option value="Coding Fundamentals">Coding Fundamentals</option>
+                        <option value="Robotics Basics">Robotics Basics</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Game Development">Game Development</option>
+                        <option value="Python Programming">Python Programming</option>
+                        <option value="Advanced Robotics">Advanced Robotics</option>
+                    </select>
+                </div>
+            `;
+            
+            document.getElementById('studentsContainer').appendChild(studentCard);
+            updateStudentNumbers();
+        }
+
+        function removeStudent(btn) {
+            btn.closest('.student-card').remove();
+            studentCount--;
+            updateStudentNumbers();
+        }
+
+        function updateStudentNumbers() {
+            const cards = document.querySelectorAll('.student-card');
+            cards.forEach((card, index) => {
+                card.querySelector('.student-number').textContent = `Student ${index + 1}`;
+            });
+        }
+
+        // Time slot selection visual feedback
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'demoSlot') {
+                document.querySelectorAll('.time-slot').forEach(slot => {
+                    slot.classList.remove('selected');
+                });
+                e.target.closest('.time-slot').classList.add('selected');
+            }
+        });
+
+        function generateSummary() {
+            // Parent Summary
+            const parentSummary = document.getElementById('parentSummary');
+            parentSummary.innerHTML = `
+                <div class="summary-row">
+                    <span class="summary-label">Name:</span>
+                    <span class="summary-value">${document.getElementById('parentFirstName').value} ${document.getElementById('parentLastName').value}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Email:</span>
+                    <span class="summary-value">${document.getElementById('parentEmail').value}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Phone:</span>
+                    <span class="summary-value">${document.getElementById('parentPhone').value}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Address:</span>
+                    <span class="summary-value">${document.getElementById('parentAddress').value}, ${document.getElementById('parentCity').value}, ${document.getElementById('parentProvince').value} ${document.getElementById('parentPostal').value}</span>
+                </div>
+            `;
+
+            // Students Summary
+            const studentsSummary = document.getElementById('studentsSummary');
+            const studentCards = document.querySelectorAll('.student-card');
+            studentsSummary.innerHTML = '';
+            
+            studentCards.forEach((card, index) => {
+                const firstName = card.querySelector('[name="studentFirstName[]"]').value;
+                const lastName = card.querySelector('[name="studentLastName[]"]').value;
+                const age = card.querySelector('[name="studentAge[]"]').value;
+                const grade = card.querySelector('[name="studentGrade[]"]').value;
+                const course = card.querySelector('[name="studentCourse[]"]').value;
+                
+                studentsSummary.innerHTML += `
+                    <div class="summary-card">
+                        <div class="summary-row">
+                            <span class="summary-label">Student ${index + 1}:</span>
+                            <span class="summary-value">${firstName} ${lastName}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Age/Grade:</span>
+                            <span class="summary-value">${age} years old, ${grade}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Course:</span>
+                            <span class="summary-value">${course}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Demo Class Summary
+            const selectedSlot = document.querySelector('[name="demoSlot"]:checked');
+            const demoSummary = document.getElementById('demoSummary');
+            demoSummary.innerHTML = `
+                <div class="summary-row">
+                    <span class="summary-label">Time Slot:</span>
+                    <span class="summary-value">${selectedSlot ? selectedSlot.value : 'Not selected'}</span>
+                </div>
+            `;
+        }
+
+        document.getElementById('enrollmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const container = document.querySelector('.container');
+            container.innerHTML = `
+                <div class="form-section active">
+                    <div class="success-message">
+                        <div class="success-icon">✓</div>
+                        <h2 class="section-title">Enrollment Successful!</h2>
+                        <p style="color: #666; margin: 20px 0;">Thank you for enrolling in our Coding & Robotics Academy. We've sent a confirmation email to ${document.getElementById('parentEmail').value}</p>
+                        <p style="color: #666;">You will receive a reminder 24 hours before your demo class.</p>
+                        <button type="button" class="btn-primary" onclick="location.reload()" style="margin-top: 30px;">Enroll Another Student</button>
+                    </div>
+                </div>
+            `;
+            
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
